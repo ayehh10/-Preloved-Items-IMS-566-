@@ -1,0 +1,340 @@
+/* GLOBAL STYLING */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('images/1background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.45);
+    z-index: -1;
+}
+
+.white-title { color: #f7f0f0; }
+
+@media (max-width: 768px) {
+    body { background-attachment: scroll; }
+}
+
+/* Navigation Bar */
+
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    margin: 15px 25px;
+    padding: 12px 25px;
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+
+    transition: all 0.3s ease;
+}
+
+.navbar-custom:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navbar-custom .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    padding: 10px 18px;
+    margin: 0 5px;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: #fff;
+}
+
+.navbar-custom .nav-link.active {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.5),
+        0 4px 15px rgba(255, 255, 255, 0.15);
+}
+
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/*FOOTER*/
+footer {
+    background-color: rgba(34,34,34,0.9);
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 40px;
+}
+
+/*CARD GENERAL*/
+.card {
+    background: rgba(152, 118, 118, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    padding: 15px;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* STAT CARDS (Dashboard) */
+.stat-card h5 { font-size: 16px; margin-bottom: 10px; }
+.stat-card h2 { font-size: 28px; }
+
+/* BADGES */
+.badge-low {
+    background: #a11422;
+    color: #fff;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.badge-safe {
+    background: #1a469d;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+/* BUTTONS */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+/*dalam kotak */
+.btn-primary:hover {
+    background: #260760; 
+    color: #000;
+    box-shadow: 0 0 10px rgba(204, 20, 106, 0.6);
+}
+
+.btn-danger:hover {
+    background: #740964;
+    box-shadow: 0 0 10px rgba(255,50,50,0.5);
+}
+
+/* CHARTS */
+canvas {
+    background: rgba(255, 255, 255, 0.452);
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.pie-wrapper { width: 420px; margin: auto; }
+
+@media (max-width: 992px) { .pie-wrapper { width: 100%; } }
+
+/* FLOATING LABELS */
+.floating-label { position: relative; margin-bottom: 22px; }
+
+.floating-label input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #4d0404;
+    transition: 0.3s ease;
+}
+
+.floating-label label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #1d58a1cc;
+    padding: 0 5px;
+    background: rgba(255, 255, 255, 0.134);
+    transition: 0.3s ease;
+}
+
+.floating-label input:focus + label,
+.floating-label input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 10px;
+    font-size: 12px;
+    color: #7f5cbb;
+}
+
+.floating-label input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255,215,0,0.4);
+}
+
+/* PRODUCT CARD */
+.card-footer button { font-size: 14px; }
+
+.card img { object-fit: cover; height: 150px; }
+
+@media (max-width: 768px) {
+    .stat-card h2 { font-size: 22px; }
+    .stat-card h5 { font-size: 14px; }
+    .card img { height: 130px; }
+}
+
+/* PRODUCT CARDS */
+.card {
+    background: rgba(184, 193, 206, 0.355);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    padding: 18px;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+    background: rgba(196, 196, 197, 0.85);
+}
+
+.card-img-top {
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+    border: 2px solid rgba(49, 68, 136, 0.2);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+    border-color: rgba(55, 74, 147, 0.5);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card-title {
+    font-style: initial;
+    color: #f7f9fa;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card-text {
+    font-style: italic;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.card-footer {
+    background: rgba(255, 215, 0, 0.1);
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    padding: 12px;
+    border-radius: 0 0 18px 18px;
+}
+
+/* LOGIN CARD */
+.login-card {
+    width: 380px;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(120, 4, 4, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;  
+    text-align: center;
+}
+
+.login-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 45px rgba(119, 109, 174, 0.6);
+}
+
+.login-card .logo {
+    width: 100px;
+    height: 80px;
+    border-radius: 0%;
+    object-fit: cover;
+    border: 3px solid #26231100;
+    margin-bottom: 0px;
+    transition: 0.3s ease;
+}
+
+.login-card .logo:hover {
+    box-shadow: 0 0 15px #60204e00;
+    transform: scale(1.05);
+}
+
+.login-card button {
+    background: #222;
+    color: #fff;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.loginFrom button:hover {
+    background: #970968; 
+    color: #000;
+    box-shadow: 0 0 10px rgba(204, 20, 106, 0.6);
+}
+
+.login-card button:hover {
+    background: #3c63aa;
+    color: #000;
+    box-shadow: 0 0 12px #e3c0c9;
+    transform: translateY(-2px);
+}
+
+.toggle-link {
+    margin-top: 12px;
+    text-align: center;
+    display: block;
+    color: #f8fbf6;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .login-card { width: 90%; padding: 20px; }
+}

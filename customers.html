@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers</title>
+    
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="container my-4">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom shadow-sm mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="dashboard.html">
+            <img src="assets/images/logo.png" alt="Logo" width="40" height="40" class="me-2">
+            <span class="text-white fw-bold">Preloved Items</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link text-white" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="orders.html">Orders</a></li>
+                <li class="nav-item"><a class="nav-link text-white active" href="customers.html">Customers</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="index.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<h2 class="mb-4 white-title">Customers</h2>
+
+<!-- Customers Grid -->
+<div class="row g-3" id="customerList"></div>
+<footer class="text-center mt-4">&copy; 2026 Æ Preloved Items | All Rights Reserved</footer>
+<script>
+
+// ----- Customers Data -----
+const customers = [
+    {name:"Zafri Hanapi", email:"hanapi@gmail.com", phone:"018-89392819", address:"Kota Bharu, Kelantan", image:"Zafri.jpeg"},
+    {name:"Haikal Zalimi", email:"haikal@gmail.com", phone:"017-394938913", address:"Mersing, Johor", image:"Haikal.jpeg"},
+    {name:"Aiman Shaharudin", email:"aiman@gmail.com", phone:"013-32392343", address:"Pulau gajah, Johor", image:"Aiman.jpeg"},
+    {name:"Luqman Hakim", email:"luqman@gmail.com", phone:"014-239939093", address:"Alor Gajah, Melaka", image:"Luqman.jpeg"},
+    {name:"Faris Rosli", email:"faris@gmail.com", phone:"019-238499384", address:"Manjung, Perak", image:"Faris.jpeg"},
+    {name:"Sara Amani", email:"sara@gmail.com", phone:"012-332241890", address:"Kuching, Sarawak", image:"Sara.jpeg"},
+    {name:"Arif Haikal", email:"arif@gmail.com", phone:"012-9305671", address:"Setiawan, Perak", image:"Arif.jpeg"},
+    {name:"Najiha", email:"najiha@gmail.com", phone:"012-93053231", address:"Lendu, Melaka", image:"Najiha.jpeg"},
+    {name:"Nisa", email:"Nisa@gmail.com", phone:"016-9323231", address:"Jasin, Melaka", image:"Nisa.jpeg"}
+];
+
+// ----- Render Customers -----
+const container = document.getElementById('customerList');
+customers.forEach(c => {
+    container.innerHTML += `
+    <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="card customer-card p-3 shadow d-flex flex-row flex-wrap align-items-center">
+            <img src="assets/customers/${c.image}" alt="${c.name}" class="me-3 mb-2" style="width:80px; height:80px; object-fit:cover; border-radius:50%;">
+            <div class="customer-info flex-grow-1">
+                <p class="mb-1"><strong>Name:</strong> ${c.name}</p>
+                <p class="mb-1"><strong>Email:</strong> ${c.email}</p>
+                <p class="mb-1"><strong>Phone:</strong> ${c.phone}</p>
+                <p class="mb-0"><strong>Address:</strong> ${c.address}</p>
+            </div>
+        </div>
+    </div>`;
+});
+</script>
+
+<!-- Include Bootstrap JS bundle for mobile navbar toggle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
